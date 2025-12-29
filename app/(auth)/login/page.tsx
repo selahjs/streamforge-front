@@ -10,7 +10,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/componen
 export default function LoginPage() {
     const handleGoogleLogin = () => {
         // Point this EXACTLY to your Spring Boot OAuth2 initiation endpoint
-        const SPRING_BOOT_OAUTH_URL = "http://localhost:8080/oauth2/authorization/google";
+        const SPRING_BOOT_OAUTH_URL = `${process.env.SPRING_BOOT_URL}/oauth2/authorization/google`;
         window.location.href = SPRING_BOOT_OAUTH_URL;
       };
   const [state, formAction, isPending] = useActionState(loginAction, null);
