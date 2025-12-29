@@ -13,7 +13,7 @@ export async function loginAction(prevState: any, formData: FormData) {
   }
 
   // Call your Spring Boot API
-  const response = await fetch(`${process.env.SPRING_BOOT_URL}/api/v1/auth/login`, {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_SPRING_BOOT_URL}/api/v1/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(validated.data),
@@ -52,7 +52,7 @@ export async function registerAction(prevState: any, formData: FormData) {
       return { error: "Please check your inputs." };
     }
   
-    const response = await fetch(`${process.env.SPRING_BOOT_URL}/api/auth/register`, {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_SPRING_BOOT_URL}/api/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(validated.data),
